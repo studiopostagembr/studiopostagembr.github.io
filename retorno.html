@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Voltando ao programa… — Studio Postagem BR</title><link rel="stylesheet" href="estilo.css"></head>
+<body>
+<h1>Voltando ao programa…</h1>
+<p>Se nada acontecer em alguns segundos, confira se o programa (Mininovela Pro, Studio Muse ou Moldado Studio) está aberto neste computador e <a id="link" href="http://localhost:8800/">clique aqui</a>.</p>
+<script>
+// Devolve a resposta do login do Facebook (code/state ou erro) para o programa que roda NESTE computador.
+// Nada é enviado para outro lugar: o destino é sempre o próprio computador (localhost).
+// Cada programa põe a porta dele no começo do "state" (ex.: p8810-...). Sem isso, vai para o Mininovela Pro (8800).
+(function () {
+  var permitidos = ['code', 'state', 'error', 'error_reason', 'error_code', 'error_description', 'error_message'];
+  var portas = { '8800': 'Mininovela Pro', '8810': 'Studio Muse', '8781': 'Moldado Studio' };
+  var entrada = new URLSearchParams(location.search), saida = new URLSearchParams();
+  permitidos.forEach(function (k) { if (entrada.has(k)) saida.set(k, entrada.get(k)); });
+  var m = /^p(\d{4,5})-/.exec(entrada.get('state') || ''), porta = m && portas[m[1]] ? m[1] : '8800';
+  var destino = 'http://localhost:' + porta + '/facebook/retorno?' + saida.toString();
+  document.getElementById('link').href = destino;
+  location.replace(destino);
+})();
+</script>
+</body></html>
